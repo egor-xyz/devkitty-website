@@ -1,6 +1,7 @@
 import { type FC, useLayoutEffect, useRef } from 'react';
 
 import { useLatestRelease } from '../../lib/latestRelease';
+import { BrewInstall } from './BrewInstall';
 import { mountHero } from './heroController';
 import './hero.css';
 
@@ -139,6 +140,8 @@ export const Hero: FC = () => {
               </svg>
               press it. see what happens
             </div>
+
+            <BrewInstall />
           </div>
         </div>
 
