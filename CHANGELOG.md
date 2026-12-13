@@ -1,3 +1,10 @@
+# [1.25.0](https://github.com/egor-xyz/devkitty-website/compare/v1.24.2...v1.25.0) (2026-12-13)
+
+
+### Features
+
+* **hero:** install with Homebrew, copy button ([#77](https://github.com/egor-xyz/devkitty-website/issues/77)) ([ea4438e](https://github.com/egor-xyz/devkitty-website/commit/ea4438e4f308641a5e7c22fd5651a4e6acd7205a))
+
 ## [1.24.2](https://github.com/egor-xyz/devkitty-website/compare/v1.24.1...v1.24.2) (2026-11-25)
 
 
