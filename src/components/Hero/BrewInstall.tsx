@@ -20,8 +20,6 @@ export const BrewInstall: FC = () => {
       className='brew'
       data-download-link
     >
-      <span className='brew-or'>or brew it</span>
-
       <div className='brew-chip'>
         <code>{BREW_COMMAND}</code>
 
