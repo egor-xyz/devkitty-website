@@ -67,8 +67,6 @@ h1 .after .ln + .ln { transition-delay: .4s; animation-delay: -1.2s; }
 .brew-copy:active { transform: translate(1px,1px); box-shadow: 0 0 0 var(--h-edge); }
 .brew-copy.done { background: var(--h-ember); color: #160A0C; }
 .brew-copy.done svg { animation: h-brew-pop .35s cubic-bezier(.22,1,.36,1); }
-@keyframes h-brew-pop { from { transform: scale(.4); } to { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .brew-copy, .brew-copy.done svg { transition: none; animation: none; } }
 .trynote { font-family: var(--hand); font-size: 24px; color: #B83A16; display: flex; align-items: center; gap: 6px; transform: rotate(-3deg); transition: opacity .4s; }
 .trynote svg { width: 46px; height: 30px; }
 &.lit .trynote { opacity: 0; }
@@ -396,3 +394,5 @@ h1 .after .ln + .ln { transition-delay: .4s; animation-delay: -1.2s; }
 main:has(> .hero) { display: flex; flex-direction: column; }
 main > .hero { margin-block: auto; }
 @media (max-width: 420px) { .hero .brew-chip code { font-size: 11px; } .hero .brew-copy { min-width: 34px; } .hero .brew-copy .lbl-t { display: none; } }
+@keyframes h-brew-pop { from { transform: scale(.4); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .hero .brew-copy, .hero .brew-copy.done svg { transition: none; animation: none; } }
