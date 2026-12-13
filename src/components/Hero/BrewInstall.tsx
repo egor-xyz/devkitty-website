@@ -20,14 +20,14 @@ export const BrewInstall: FC = () => {
       className='brew'
       data-download-link
     >
-      <span className='brew-or'>or with Homebrew</span>
+      <span className='brew-or'>or brew it</span>
 
       <div className='brew-chip'>
         <code>{BREW_COMMAND}</code>
 
         <button
           aria-label={copied ? 'Copied' : 'Copy the Homebrew install command'}
-          className='brew-copy'
+          className={copied ? 'brew-copy done' : 'brew-copy'}
           data-brew-copy
           onClick={() => void copyBrewCommand().then((ok) => setCopied(ok))}
           type='button'
@@ -60,9 +60,11 @@ export const BrewInstall: FC = () => {
             )}
           </svg>
 
+          <span className='lbl-t'>{copied ? 'Copied!' : 'Copy'}</span>
+
           <span
             aria-live='polite'
-            className='brew-state'
+            className='sr-only'
             role='status'
           >
             {copied ? 'Copied' : ''}
