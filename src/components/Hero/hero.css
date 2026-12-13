@@ -56,8 +56,27 @@ h1 .after .ln + .ln { transition-delay: .4s; animation-delay: -1.2s; }
 
 &.lit .toggle { color: #1A1220; background: #FFFFFF; animation: none; box-shadow: 5px 5px 0 var(--h-edge); border-color: var(--h-edge); }
 &.lit .toggle:hover { box-shadow: 7px 7px 0 var(--h-edge); }
-.trynote { font-family: var(--hand); font-size: 24px; color: #B83A16; display: flex; align-items: center; gap: 6px; transform: rotate(-3deg); transition: opacity .4s; }
-.trynote svg { width: 46px; height: 30px; }
+.cta-stack { display: flex; flex-direction: column; gap: 10px; width: fit-content; max-width: 100%; }
+.brew { display: flex; flex-direction: column; }
+.cta-stack .ctas > .btn { flex: 1 1 auto; justify-content: center; }
+/* Wide: the buttons and the brew chip are one block whose bottom lines up with the headline's; the note floats above,
+ * level with the eyebrow. Narrower than 1240 px the block goes under the headline instead of wrapping its buttons. */
+@media (max-width: 1239px) { .hero-text { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1240px) {
+  .side { align-self: end; position: relative; }
+  .side .trynote { position: absolute; bottom: 100%; left: 0; margin-bottom: 0; white-space: nowrap; }
+}
+.brew-chip { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 6px 6px 14px; background: #1C1C1E; border: 2.5px solid var(--h-edge); border-radius: 12px; box-shadow: 4px 4px 0 var(--h-edge); }
+.brew-chip code { font: 500 12.5px/1.5 var(--mono); color: #F2F2F7; user-select: all; overflow-wrap: anywhere; min-width: 0; }
+.brew-chip code::before { content: '$ '; color: var(--h-ember); font-weight: 700; user-select: none; }
+.brew-copy { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 104px; height: 34px; padding: 0 10px; background: #fff; color: var(--h-dark); border: 2px solid var(--h-edge); border-radius: 8px; box-shadow: 2px 2px 0 var(--h-edge); font: 400 14px var(--display); letter-spacing: .02em; cursor: pointer; transition: transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s, background-color .2s, color .2s; }
+.brew-copy:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--h-edge); }
+.brew-copy:active { transform: translate(1px,1px); box-shadow: 0 0 0 var(--h-edge); }
+.brew-copy.done { background: var(--h-ember); color: #160A0C; }
+.brew-copy.done svg { animation: h-brew-pop .35s cubic-bezier(.22,1,.36,1); }
+.trynote { font-family: var(--hand); font-size: 24px; color: #B83A16; display: flex; align-items: flex-start; gap: 6px; transition: opacity .4s; }
+.trynote svg { width: 46px; height: 30px; margin-top: 16px; transform: scaleY(-1); } /* the tail starts level with the text's middle */
+@media (max-width: 1239px) { .side .trynote { margin-bottom: -12px; } }
 &.lit .trynote { opacity: 0; }
 .btn.primary { background: #fff; color: var(--h-dark); }
 &.lit .btn.primary { background: var(--h-ember); color: #160A0C; }
@@ -376,9 +395,12 @@ h1 .after .ln + .ln { transition-delay: .4s; animation-delay: -1.2s; }
    height (keeping its 1200:760 ratio) and stays centred. Below the 480px floor, the page scrolls. */
 .hero [data-hero-stage] { width: 100%; max-width: max(480px, calc((100dvh - var(--hero-reserved, 560px)) * 1.579)); margin-inline: auto; }
 /* Compact spacing so the stage stays big while the page still fits one screen. */
-.hero .hero-wrap { padding-block: 16px 12px; gap: 18px; }
-.hero [data-hero-stage] { --hero-reserved: 468px; }
-.hero .hero-wrap > .legend { width: 100%; max-width: max(480px, calc((100dvh - 468px) * 1.579)); margin-inline: auto; }
+.hero .hero-wrap { padding-block: 16px 12px; gap: 40px; }
+.hero [data-hero-stage] { --hero-reserved: 490px; }
+.hero .hero-wrap > .legend { width: 100%; max-width: max(480px, calc((100dvh - 490px) * 1.579)); margin-inline: auto; }
 /* Big screens: when the page has spare height, the hero sits in the middle between header and footer. */
 main:has(> .hero) { display: flex; flex-direction: column; }
 main > .hero { margin-block: auto; }
+@media (max-width: 420px) { .hero .brew-chip code { font-size: 11px; } .hero .brew-copy { min-width: 34px; } .hero .brew-copy .lbl-t { display: none; } }
+@keyframes h-brew-pop { from { transform: scale(.4); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .hero .brew-copy, .hero .brew-copy.done svg { transition: none; animation: none; } }

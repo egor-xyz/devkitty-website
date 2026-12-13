@@ -1,6 +1,7 @@
 import { type FC, useLayoutEffect, useRef } from 'react';
 
 import { useLatestRelease } from '../../lib/latestRelease';
+import { BrewInstall } from './BrewInstall';
 import { mountHero } from './heroController';
 import './hero.css';
 
@@ -52,78 +53,6 @@ export const Hero: FC = () => {
           </div>
 
           <div className='side'>
-            <p>
-              Devkitty puts your Git worktrees, pull requests, terminals, a built-in browser, your coding agents and Quick AI in one native Mac window.
-            </p>
-
-            <div className='ctas'>
-              <a
-                className='btn primary'
-                data-download-link
-                href={zipUrl}
-              >
-                Download for Mac
-              </a>
-
-              <button
-                aria-label='Switch to Devkitty'
-                aria-pressed='false'
-                className='btn toggle'
-                data-h='toggle'
-                type='button'
-              >
-                <span className='ico'>
-                  <img
-                    alt=''
-                    src={`${import.meta.env.BASE_URL}hero/logo.png`}
-                  />
-
-                  <svg
-                    aria-hidden='true'
-                    className='term'
-                    viewBox='0 0 44 44'
-                  >
-                    <rect
-                      fill='#1C1C1E'
-                      height='36'
-                      rx='8.5'
-                      stroke='#8E8E93'
-                      strokeWidth='1.2'
-                      width='36'
-                      x='4'
-                      y='4'
-                    />
-
-                    <path
-                      d='M4 12.5 a8.5 8.5 0 0 1 8.5 -8.5 h19 a8.5 8.5 0 0 1 8.5 8.5 v1 h-36Z'
-                      fill='#3A3A3C'
-                    />
-
-                    <path
-                      d='M11 21 l6 4.5 l-6 4.5'
-                      fill='none'
-                      stroke='#F2F2F7'
-                      strokeLinecap='round'
-                      strokeLinejoin='round'
-                      strokeWidth='2.6'
-                    />
-
-                    <path
-                      d='M20 31 h10'
-                      stroke='#F2F2F7'
-                      strokeLinecap='round'
-                      strokeWidth='2.6'
-                    />
-                  </svg>
-                </span>
-
-                <span className='lbl'>
-                  <span className='l-off'>Switch to Devkitty</span>
-                  <span className='l-on'>Switch to Terminal</span>
-                </span>
-              </button>
-            </div>
-
             <div
               aria-hidden='true'
               className='trynote'
@@ -139,6 +68,79 @@ export const Hero: FC = () => {
               </svg>
               press it. see what happens
             </div>
+
+            <div className='cta-stack'>
+              <div className='ctas'>
+                <a
+                  className='btn primary'
+                  data-download-link
+                  href={zipUrl}
+                >
+                  Download for Mac
+                </a>
+
+                <button
+                  aria-label='Switch to Devkitty'
+                  aria-pressed='false'
+                  className='btn toggle'
+                  data-h='toggle'
+                  type='button'
+                >
+                  <span className='ico'>
+                    <img
+                      alt=''
+                      src={`${import.meta.env.BASE_URL}hero/logo.png`}
+                    />
+
+                    <svg
+                      aria-hidden='true'
+                      className='term'
+                      viewBox='0 0 44 44'
+                    >
+                      <rect
+                        fill='#1C1C1E'
+                        height='36'
+                        rx='8.5'
+                        stroke='#8E8E93'
+                        strokeWidth='1.2'
+                        width='36'
+                        x='4'
+                        y='4'
+                      />
+
+                      <path
+                        d='M4 12.5 a8.5 8.5 0 0 1 8.5 -8.5 h19 a8.5 8.5 0 0 1 8.5 8.5 v1 h-36Z'
+                        fill='#3A3A3C'
+                      />
+
+                      <path
+                        d='M11 21 l6 4.5 l-6 4.5'
+                        fill='none'
+                        stroke='#F2F2F7'
+                        strokeLinecap='round'
+                        strokeLinejoin='round'
+                        strokeWidth='2.6'
+                      />
+
+                      <path
+                        d='M20 31 h10'
+                        stroke='#F2F2F7'
+                        strokeLinecap='round'
+                        strokeWidth='2.6'
+                      />
+                    </svg>
+                  </span>
+
+                  <span className='lbl'>
+                    <span className='l-off'>Switch to Devkitty</span>
+                    <span className='l-on'>Switch to Terminal</span>
+                  </span>
+                </button>
+              </div>
+
+              <BrewInstall />
+            </div>
+
           </div>
         </div>
 

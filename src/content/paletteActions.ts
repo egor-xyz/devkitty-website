@@ -1,4 +1,5 @@
 import { setHeroMode } from '../components/Hero/heroMode';
+import { BREW_COMMAND, copyBrewCommand } from '../lib/brew';
 import { getExtensions } from '../lib/extensions';
 import { canDownload } from '../lib/platform';
 
@@ -89,6 +90,14 @@ export function buildPaletteActions(zipUrl: string): PaletteAction[] {
             keywords: ['mac', 'zip', 'install', 'get'],
             run: () => window.location.assign(zipUrl),
             title: 'Download Devkitty'
+          },
+          {
+            category: 'Website',
+            icon: 'terminal',
+            id: 'install-homebrew',
+            keywords: ['brew', 'cask', 'tap', 'install', 'copy', BREW_COMMAND],
+            run: () => void copyBrewCommand(),
+            title: 'Install with Homebrew (copy command)'
           }
         ] satisfies PaletteAction[])
       : []),
