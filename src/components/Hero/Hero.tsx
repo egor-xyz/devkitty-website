@@ -27,7 +27,7 @@ export const Hero: FC = () => {
         <div className='hero-text'>
           <div className='h1box'>
             <p className='eyebrow'>
-              NATIVE FOR macOS · <span>{`v${version} (build ${build})`}</span>
+              FREE · NATIVE FOR macOS 27+ · APPLE SILICON · <span>{`v${version} (build ${build})`}</span>
             </p>
 
             <h1>
@@ -50,6 +50,11 @@ export const Hero: FC = () => {
                 </span>
               </span>
             </h1>
+
+            <p className='subline'>
+              A native Mac terminal where your coding agents, browser and pull requests live in one window. Free, built
+              on Ghostty.
+            </p>
           </div>
 
           <div className='side'>
@@ -74,6 +79,7 @@ export const Hero: FC = () => {
                 <a
                   className='btn primary'
                   data-download-link
+                  data-track='download_zip_click'
                   href={zipUrl}
                 >
                   Download for Mac
@@ -139,6 +145,7 @@ export const Hero: FC = () => {
               </div>
 
               <BrewInstall />
+              <p className='req'>Requires macOS 27+ on Apple Silicon.</p>
             </div>
 
           </div>

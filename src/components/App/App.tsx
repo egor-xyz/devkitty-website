@@ -1,5 +1,6 @@
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react';
 
+import { DemoVideo } from '../DemoVideo/DemoVideo';
 import { SiteZoom } from '../Features/FeaturesZoom';
 import { Hero } from '../Hero/Hero';
 import { Palette } from '../Palette/Palette';
@@ -16,6 +17,7 @@ export const App = () => (
 
       <main>
         <Hero />
+        <DemoVideo />
         <SiteZoom />
       </main>
 

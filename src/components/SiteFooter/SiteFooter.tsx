@@ -1,6 +1,6 @@
 import { type FC } from 'react';
 
-import { RELEASES_PAGE } from '../../lib/latestRelease';
+import { PROJECT_LINKS } from '../../lib/links';
 
 export const SiteFooter: FC = () => (
   <footer className='site-footer'>
@@ -8,14 +8,20 @@ export const SiteFooter: FC = () => (
       <a href='/privacy/'>Privacy</a>
       <a href='/terms/'>Terms</a>
 
-      <a
-        href={RELEASES_PAGE}
-        rel='noreferrer'
-      >
-        Releases
-      </a>
+      {PROJECT_LINKS.map(({ event, href, label }) => (
+        <a
+          data-track={event}
+          href={href}
+          key={href}
+          rel='noreferrer'
+        >
+          {label}
+        </a>
+      ))}
     </nav>
 
-    <p className='text-[13px]'>© {new Date().getFullYear()} devkitty.app. All rights reserved.</p>
+    <p className='text-[13px]'>
+      Free to use. Closed source. © {new Date().getFullYear()} devkitty.app. All rights reserved.
+    </p>
   </footer>
 );

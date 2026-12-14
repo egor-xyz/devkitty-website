@@ -1,6 +1,7 @@
 import { type FC, useEffect, useState } from 'react';
 
 import { useLatestRelease } from '../../lib/latestRelease';
+import { PROJECT_LINKS } from '../../lib/links';
 import { openPalette } from '../../lib/palette';
 import { AppIcon } from '../CatMark';
 
@@ -43,6 +44,17 @@ export const SiteHeader: FC = () => {
           {LINKS.map(({ href, label }) => (
             <a
               className='inline-flex min-h-11 items-center px-2 text-ink-soft no-underline hover:text-ink hover:underline md:min-h-0 md:px-0'
+              href={href}
+              key={href}
+            >
+              {label}
+            </a>
+          ))}
+
+          {PROJECT_LINKS.map(({ event, href, label }) => (
+            <a
+              className='hidden items-center text-ink-soft no-underline hover:text-ink hover:underline md:inline-flex'
+              data-track={event}
               href={href}
               key={href}
             >
