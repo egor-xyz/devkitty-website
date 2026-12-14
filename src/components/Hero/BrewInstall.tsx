@@ -1,5 +1,6 @@
 import { type FC, useEffect, useState } from 'react';
 
+import { track } from '../../lib/analytics';
 import { BREW_COMMAND, copyBrewCommand } from '../../lib/brew';
 
 const COPIED_MS = 1800;
@@ -27,7 +28,12 @@ export const BrewInstall: FC = () => {
           aria-label={copied ? 'Copied' : 'Copy the Homebrew install command'}
           className={copied ? 'brew-copy done' : 'brew-copy'}
           data-brew-copy
-          onClick={() => void copyBrewCommand().then((ok) => setCopied(ok))}
+          onClick={() =>
+            void copyBrewCommand().then((ok) => {
+              setCopied(ok);
+              if (ok) track('brew_copy_click');
+            })
+          }
           type='button'
         >
           <svg
