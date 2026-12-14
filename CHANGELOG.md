@@ -1,3 +1,10 @@
+# [1.26.0](https://github.com/egor-xyz/devkitty-website/compare/v1.25.0...v1.26.0) (2026-12-14)
+
+
+### Features
+
+* **hero:** say what Devkitty is, demo video, project links, cookieless analytics ([#78](https://github.com/egor-xyz/devkitty-website/issues/78)) ([a334123](https://github.com/egor-xyz/devkitty-website/commit/a3341236866493fbe4d71455769a72c3ee8d6c18))
+
 # [1.25.0](https://github.com/egor-xyz/devkitty-website/compare/v1.24.2...v1.25.0) (2026-12-13)
 
 
