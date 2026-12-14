@@ -3,13 +3,13 @@ import { type FC, useEffect, useRef, useState } from 'react';
 import { track } from '../../lib/analytics';
 
 const VIDEO = '/media/devkitty-demo-16x9.mp4';
-const POSTER = '/shots/workspace-dark-1280.webp';
+const POSTER = '/media/devkitty-demo-poster.jpg';
 const POSTER_ALT =
-  'The Devkitty window: a terminal with coding agent tabs next to a built-in browser, Git worktrees and pull requests.';
+  'The Devkitty Board AI: cards for each coding agent task in Backlog, In Progress, Need You and Done columns.';
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** The demo clip under the hero: a reserved 16:9 box, loaded only near the viewport; the poster stays if the file is missing. */
+/** The demo clip under the hero: a reserved 16:9 box, loaded only near the viewport; the poster stays if the file is missing (no link). */
 export const DemoVideo: FC = () => {
   const boxRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -35,6 +35,25 @@ export const DemoVideo: FC = () => {
     return () => io.disconnect();
   }, []);
 
+  // Play only while the box is on screen: pause when it scrolls out, resume when it comes back
+  // (never auto-resume under reduced motion; there the visitor starts it with the play button).
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box || !near || failed) return;
+    const io = new IntersectionObserver(([entry]) => {
+      const video = videoRef.current;
+      if (!video) return;
+      if (!entry?.isIntersecting) {
+        if (!video.paused) video.pause();
+      } else if (!reducedMotion() && video.paused) {
+        void video.play().catch(() => setPaused(true));
+      }
+    });
+    io.observe(box);
+
+    return () => io.disconnect();
+  }, [near, failed]);
+
   const onPlaying = () => {
     setPaused(false);
     if (!tracked.current) {
@@ -47,9 +66,18 @@ export const DemoVideo: FC = () => {
 
   return (
     <section
-      aria-label='Devkitty demo video'
+      aria-labelledby='demo-title'
       className='demo'
     >
+      <p className='demo-eyebrow'>SEE IT IN ACTION</p>
+
+      <h2
+        className='demo-title'
+        id='demo-title'
+      >
+        One window for every agent
+      </h2>
+
       <div
         className='demo-box'
         ref={boxRef}
@@ -108,14 +136,6 @@ export const DemoVideo: FC = () => {
         )}
       </div>
 
-      <p className='demo-fallback'>
-        <a
-          href={VIDEO}
-          rel='noreferrer'
-        >
-          Watch the demo video (MP4)
-        </a>
-      </p>
     </section>
   );
 };
