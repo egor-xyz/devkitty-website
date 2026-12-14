@@ -1,3 +1,10 @@
+# [1.27.0](https://github.com/egor-xyz/devkitty-website/compare/v1.26.0...v1.27.0) (2026-12-14)
+
+
+### Features
+
+* **analytics:** turn on cookieless website analytics ([#79](https://github.com/egor-xyz/devkitty-website/issues/79)) ([c7017fa](https://github.com/egor-xyz/devkitty-website/commit/c7017fa2c955edf4944d841acf131cf34ac61680))
+
 # [1.26.0](https://github.com/egor-xyz/devkitty-website/compare/v1.25.0...v1.26.0) (2026-12-14)
 
 
