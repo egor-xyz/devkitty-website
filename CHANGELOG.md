@@ -1,3 +1,10 @@
+## [1.27.1](https://github.com/egor-xyz/devkitty-website/compare/v1.27.0...v1.27.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **download:** link the DMG when a release has one ([#81](https://github.com/egor-xyz/devkitty-website/issues/81)) ([cea734e](https://github.com/egor-xyz/devkitty-website/commit/cea734e12dacb931c4ee6cbddcea0d15fff21658))
+
 # [1.27.0](https://github.com/egor-xyz/devkitty-website/compare/v1.26.0...v1.27.0) (2026-12-14)
 
 
