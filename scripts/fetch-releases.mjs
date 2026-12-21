@@ -37,7 +37,10 @@ const noteOf = (r) => {
 
 const latestOf = (r) => {
   const m = TAG.exec(r.tag_name ?? '');
-  const zip = (r.assets ?? []).find((a) => /^DevKitty-.+\.zip$/.test(a.name));
+  // A DMG first: Finder's unzip can rename accented files inside the app, which breaks its signature ("damaged").
+  const zip =
+    (r.assets ?? []).find((a) => /^Devkitty-.+\.dmg$/i.test(a.name)) ??
+    (r.assets ?? []).find((a) => /^DevKitty-.+\.zip$/.test(a.name));
   if (!m || !zip) return null;
   const sums = (r.assets ?? []).find((a) => a.name === 'SHA256SUMS.txt');
   return {

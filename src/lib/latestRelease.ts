@@ -47,7 +47,8 @@ export function parseRelease(json: unknown): LatestRelease | null {
   if (!match) return null;
 
   const names = json.assets.flatMap((a) => (isRecord(a) && typeof a.name === 'string' ? [a.name] : []));
-  const zip = names.find((n) => /^DevKitty-.+\.zip$/.test(n));
+  // A DMG first: Finder's unzip can rename accented files inside the app, which breaks its signature ("damaged").
+  const zip = names.find((n) => /^Devkitty-.+\.dmg$/i.test(n)) ?? names.find((n) => /^DevKitty-.+\.zip$/.test(n));
   if (!zip) return null;
 
   const base = `https://github.com/egor-xyz/devkitty-releases/releases/download/${json.tag_name}`;
