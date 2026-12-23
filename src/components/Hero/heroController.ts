@@ -1399,6 +1399,7 @@ export function mountHero(root: HTMLElement): () => void {
     const tracks = new Map<Track, GainNode>();
     const loadingTracks = new Set<Track>();
     let powerCut = false;
+    let quietUntil = 0; // context time: the silence after a loop fades out for the other one
     const bufs: Record<string, AudioBuffer> = {};
     // The sleeping cat purrs in short bursts with long quiet gaps, not in a constant loop.
     const PURR_BURST_MS = [5000, 9000];
@@ -1528,7 +1529,9 @@ export function mountHero(root: HTMLElement): () => void {
       if (want && !tracks.has(want)) void loadTrack(want);
       const t = ctx.currentTime;
       const fade = powerCut ? 0.3 : 0.8;
-      const gap = [...tracks.values()].some((g) => g.gain.value > 0.01) ? fade + 1 : 0;
+      const leaving = [...tracks].some(([k, g]) => k !== want && g.gain.value > 0.01);
+      if (want && leaving) quietUntil = t + fade + 1;
+      const from = Math.max(t, quietUntil);
       tracks.forEach(({ gain }, k) => {
         const now = gain.value;
         gain.cancelScheduledValues(t);
@@ -1536,8 +1539,8 @@ export function mountHero(root: HTMLElement): () => void {
         if (k !== want) gain.linearRampToValueAtTime(0, t + fade);
         else if (now > 0.01) gain.linearRampToValueAtTime(MUSIC[k], t + fade); // same loop: just adjust
         else {
-          gain.setValueAtTime(0, t + gap);
-          gain.linearRampToValueAtTime(MUSIC[k], t + gap + 1.5);
+          gain.setValueAtTime(0, from);
+          gain.linearRampToValueAtTime(MUSIC[k], from + 1.5);
         }
       });
     };
@@ -1630,6 +1633,9 @@ export function mountHero(root: HTMLElement): () => void {
       purr: (on: boolean) => {
         purrState.want = on;
         syncPurr();
+      },
+      get running() {
+        return ctx?.state === 'running';
       },
       sfx,
       wake
@@ -1814,7 +1820,11 @@ export function mountHero(root: HTMLElement): () => void {
       pass.forEach((n) => (n.textContent = ''));
       hint.forEach((n) => (n.textContent = hintText));
     }
-    if (kind === 'power') later(() => sound.power(true), 1000);
+    if (kind === 'power') {
+      later(() => {
+        if (!(outage && offState.kind === 'power')) sound.power(true); // not when a second power cut has already started
+      }, 1000);
+    }
     outage = false;
   }
 
@@ -2010,9 +2020,14 @@ export function mountHero(root: HTMLElement): () => void {
   // (captured before the object's own handler) creates the audio context and starts the music and the effects.
   sound.label();
   if (sound.enabled) {
-    const kinds = ['pointerdown', 'keydown'] as const;
+    // On touch, only pointerup counts as a gesture (a scroll has none), so keep listening until the context really runs.
+    const kinds = ['pointerdown', 'pointerup', 'keydown'] as const;
     const startSound = (e: Event) => {
-      kinds.forEach((k) => window.removeEventListener(k, startSound, true));
+      if (sound.running) {
+        kinds.forEach((k) => window.removeEventListener(k, startSound, true));
+
+        return;
+      }
       if (e.target instanceof Element && sb.contains(e.target)) return; // the sound button handles its own click
       if (sound.enabled) sound.wake();
     };
