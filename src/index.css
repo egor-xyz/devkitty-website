@@ -22,6 +22,7 @@
   /* One page colour for hero, body and footer. Peach by default; html[data-mode='bw'] is the grey Terminal mode. */
   --page-bg: #fbe4d3;
   --page-bg2: #f6c9ae;
+  --scroll-thumb: #b4441f;
   transition:
     --page-bg 1.4s cubic-bezier(0.22, 1, 0.36, 1),
     --page-bg2 1.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -75,6 +76,7 @@
 html[data-mode='bw'] {
   --page-bg: #e4e2e0;
   --page-bg2: #d6d3d1;
+  --scroll-thumb: #6b6663;
 }
 
 html {
@@ -86,6 +88,9 @@ html {
   /* Always keep the scrollbar track: the home page is about one screen tall, so with "auto" the bar comes and goes and the page jumps sideways.
      (Chrome on macOS ignores scrollbar-gutter on the page, so this is the reliable form. Overlay scrollbars are not affected.) */
   overflow-y: scroll;
+  /* A thin bar in the site's colours: the browser's default track is a white strip on the peach page. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
 }
 
 @media (max-width: 639px) {
