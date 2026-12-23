@@ -1,3 +1,15 @@
+# [1.28.0](https://github.com/egor-xyz/devkitty-website/compare/v1.27.1...v1.28.0) (2026-12-23)
+
+
+### Bug Fixes
+
+* **ui:** match the page scrollbar to the site colours ([#82](https://github.com/egor-xyz/devkitty-website/issues/82)) ([74b2197](https://github.com/egor-xyz/devkitty-website/commit/74b219731ccc1c42351ca4b18ef07ee020f04725))
+
+
+### Features
+
+* **hero:** bring back the background music for both modes ([#83](https://github.com/egor-xyz/devkitty-website/issues/83)) ([ffdac3b](https://github.com/egor-xyz/devkitty-website/commit/ffdac3b07ca833ccb611d69c0036bb3c4e56a799))
+
 ## [1.27.1](https://github.com/egor-xyz/devkitty-website/compare/v1.27.0...v1.27.1) (2026-12-21)
 
 
