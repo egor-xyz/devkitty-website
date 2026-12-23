@@ -41,7 +41,7 @@ async function open(sound) {
   page.__music = [];
   page.__sit = [];
   page.on('request', (r) => r.url().endsWith('/sfx/sit.mp3') && page.__sit.push(r.url()));
-  page.on('request', (r) => r.url().includes('/music/') && page.__music.push(r.url()));
+  page.on('request', (r) => r.url().includes('/music/') && page.__music.push(r.url().split('/').pop()));
   page.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
   page.on('pageerror', (e) => errs.push(String(e)));
   await page.goto(URL);
@@ -65,6 +65,7 @@ const drain = (page) => page.evaluate(() => window.__starts.splice(0));
   await page.waitForTimeout(2000);
   const s = await drain(page);
   ok(s.length === 0, `sound off: zero sfx sources (${s.join(',')})`);
+  ok(page.__music.length === 0, `sound off: no music requests (${page.__music.join(',')})`);
   // poster
   const txt = () => page.evaluate(() => [...document.querySelectorAll('.poster .sheet.top')].map((g) => g.textContent));
   const t0 = await txt();
@@ -84,6 +85,7 @@ const drain = (page) => page.evaluate(() => window.__starts.splice(0));
   const { ctx, page, errs } = await open('off');
   await page.click('[data-h="sound"]');
   await page.waitForTimeout(3000); // decode
+  ok(page.__music.join() === 'chill.mp3', `Devkitty mode loads only the chill loop (${page.__music.join(',')})`);
   await drain(page);
   await click(page, 'curtain');
   await page.waitForTimeout(8000); // he walks to the drape, pulls it, walks back and sits down
@@ -119,7 +121,7 @@ const drain = (page) => page.evaluate(() => window.__starts.splice(0));
   await page.waitForTimeout(1000);
   const h = await drain(page);
   ok(h.length === 0, `hidden tab: no new sources (${h.join(',')})`);
-  ok(page.__music.length === 0, 'no music requests (' + page.__music.join(',') + ')');
+  ok(page.__music.join() === 'chill.mp3,sad.mp3', `the switch to grey loads the sad loop once (${page.__music.join(',')})`);
   ok(page.__sit.length === 0, 'chair creak file is never requested');
   ok(errs.length === 0, 'no console errors (on) ' + errs.join('|'));
   await ctx.close();
