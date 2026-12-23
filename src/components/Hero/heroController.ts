@@ -1383,7 +1383,7 @@ export function mountHero(root: HTMLElement): () => void {
     void catWalkIn();
   }
 
-  // ---------- sound: sound effects and the cat purr; on by default, the sound button mutes them ----------
+  // ---------- sound: background music (sad in grey, chill in colour), sound effects and the cat purr; the sound button mutes all ----------
   const sound = (() => {
     let ctx: AudioContext | null = null;
     let enabled = true;
@@ -1392,7 +1392,13 @@ export function mountHero(root: HTMLElement): () => void {
     } catch {
       /* storage unavailable */
     }
+    let master: GainNode | null = null;
     let bus: GainNode | null = null;
+    const MUSIC = { chill: 0.65, sad: 0.8 }; // file name: volume
+    type Track = keyof typeof MUSIC;
+    const tracks = new Map<Track, GainNode>();
+    const loadingTracks = new Set<Track>();
+    let powerCut = false;
     const bufs: Record<string, AudioBuffer> = {};
     // The sleeping cat purrs in short bursts with long quiet gaps, not in a constant loop.
     const PURR_BURST_MS = [5000, 9000];
@@ -1490,6 +1496,51 @@ export function mountHero(root: HTMLElement): () => void {
           }
         })
       ).then(syncPurr);
+    // A loop is fetched only when its mode is first heard; it then plays forever at volume 0 or more.
+    const loadTrack = async (k: Track) => {
+      if (!ctx || !master || loadingTracks.has(k)) return;
+      const c = ctx;
+      const out = master;
+      loadingTracks.add(k);
+      try {
+        const buf = await c.decodeAudioData(await (await fetch(`${BASE}music/${k}.mp3`)).arrayBuffer());
+        if (disposed) return;
+        const g = c.createGain();
+        g.gain.value = 0;
+        g.connect(out);
+        const src = c.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        src.connect(g);
+        src.start();
+        tracks.set(k, g);
+        mixMusic();
+      } catch {
+        /* no audio: stay silent, the next mix tries again */
+      } finally {
+        loadingTracks.delete(k);
+      }
+    };
+    /** Fades to the loop of the current mode. On a mode switch: fade out, 1 s of silence, fade in. */
+    const mixMusic = () => {
+      if (!ctx) return;
+      const want: null | Track = enabled && !powerCut ? (state.on ? 'chill' : 'sad') : null;
+      if (want && !tracks.has(want)) void loadTrack(want);
+      const t = ctx.currentTime;
+      const fade = powerCut ? 0.3 : 0.8;
+      const gap = [...tracks.values()].some((g) => g.gain.value > 0.01) ? fade + 1 : 0;
+      tracks.forEach(({ gain }, k) => {
+        const now = gain.value;
+        gain.cancelScheduledValues(t);
+        gain.setValueAtTime(now, t);
+        if (k !== want) gain.linearRampToValueAtTime(0, t + fade);
+        else if (now > 0.01) gain.linearRampToValueAtTime(MUSIC[k], t + fade); // same loop: just adjust
+        else {
+          gain.setValueAtTime(0, t + gap);
+          gain.linearRampToValueAtTime(MUSIC[k], t + gap + 1.5);
+        }
+      });
+    };
     const label = () => {
       sb.setAttribute('aria-pressed', String(enabled));
       sb.setAttribute('aria-label', enabled ? 'Sound on' : 'Sound off');
@@ -1501,7 +1552,7 @@ export function mountHero(root: HTMLElement): () => void {
       if (!AC) return;
       const c = new AC();
       ctx = c;
-      const master = c.createGain();
+      master = c.createGain();
       master.gain.value = 0.7;
       master.connect(c.destination);
       bus = c.createGain();
@@ -1509,6 +1560,7 @@ export function mountHero(root: HTMLElement): () => void {
       bus.connect(master);
       c.addEventListener('statechange', syncPurr, { signal });
       void loadSfx(c);
+      mixMusic();
     };
     // Browsers start audio only inside a user gesture: create or resume the context there.
     const wake = () => {
@@ -1523,6 +1575,7 @@ export function mountHero(root: HTMLElement): () => void {
         /* storage unavailable */
       }
       if (v) wake();
+      mixMusic();
       syncPurr();
       label();
     };
@@ -1568,6 +1621,12 @@ export function mountHero(root: HTMLElement): () => void {
         return enabled;
       },
       label,
+      mixMusic,
+      /** The music stops with the power. */
+      power: (on: boolean) => {
+        powerCut = !on;
+        mixMusic();
+      },
       purr: (on: boolean) => {
         purrState.want = on;
         syncPurr();
@@ -1610,6 +1669,7 @@ export function mountHero(root: HTMLElement): () => void {
     state.on = !state.on;
     showHint(state.on);
     sfx('switch');
+    sound.mixMusic();
     root.classList.toggle('lit', state.on);
     syncSceneButtons();
     document.documentElement.dataset.mode = state.on ? 'lit' : 'bw';
@@ -1680,6 +1740,7 @@ export function mountHero(root: HTMLElement): () => void {
     setTyped();
     sfx(kind === 'power' ? 'outage' : 'switch');
     if (kind === 'power') {
+      sound.power(false);
       if (!reduce) {
         // the whole room flickers (lamp, screen, room overlay) at modest contrast, never faster than 8 per second
         for (const [on, off] of [[90, 150], [60, 200], [80, 120], [70, 180]] as const) {
@@ -1753,6 +1814,7 @@ export function mountHero(root: HTMLElement): () => void {
       pass.forEach((n) => (n.textContent = ''));
       hint.forEach((n) => (n.textContent = hintText));
     }
+    if (kind === 'power') later(() => sound.power(true), 1000);
     outage = false;
   }
 
@@ -1945,7 +2007,7 @@ export function mountHero(root: HTMLElement): () => void {
   }
   syncSceneButtons();
   // Sound is on unless the visitor turned it off. Browsers block autoplay, so the first click or key press
-  // (captured before the object's own handler) creates the audio context and starts loading the effects.
+  // (captured before the object's own handler) creates the audio context and starts the music and the effects.
   sound.label();
   if (sound.enabled) {
     const kinds = ['pointerdown', 'keydown'] as const;
